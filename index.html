@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Promise Day</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(to bottom,#2b0f24,#4a1f2f);
+  color:#f8f4ef;
+  text-align:center;
+  min-height:100vh;
+}
+
+/* Sections */
+.section{
+  display:none;
+  padding:40px 20px;
+}
+
+.active{
+  display:block;
+}
+
+/* Buttons */
+button{
+  padding:12px 25px;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  font-size:15px;
+  margin-top:25px;
+  background:#ff8fb1;
+  color:white;
+  transition:0.3s;
+}
+
+button:hover{
+  box-shadow:0 0 15px #f4c96b;
+}
+
+/* Heading */
+h1{
+  color:#f4c96b;
+  font-style:italic;
+  font-size:26px;
+}
+
+.sub{
+  color:#ffc1d6;
+  margin-top:10px;
+  font-style:italic;
+}
+
+/* Card */
+.card{
+  margin:40px auto;
+  padding:25px;
+  border-radius:25px;
+  border:1px solid #e6b65c;
+  background:rgba(255,200,220,0.08);
+  width:85%;
+  max-width:500px;
+  font-style:italic;
+  min-height:120px;
+}
+
+/* Final Card */
+.final-card{
+  background:#fff6e9;
+  color:#2b0f24;
+  padding:30px;
+  border-radius:25px;
+  max-width:600px;
+  margin:40px auto;
+  text-align:left;
+  font-style:italic;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SECTION 1 -->
+<div class="section active" id="intro">
+  <h1>Happy Promise Day Hetsi</h1>
+  <div class="sub">Hey cutieeee… listen…</div>
+
+  <div class="card">
+    Not big promises.<br>
+    Just real ones.
+  </div>
+
+  <button onclick="startPromises()">My Promises</button>
+</div>
+
+<!-- SECTION 2: PROMISES ONE BY ONE -->
+<div class="section" id="promiseSection">
+  <div class="card" id="promiseText"></div>
+  <button id="nextBtn" onclick="nextPromise()">Next</button>
+</div>
+
+<!-- SECTION 3: QUESTION -->
+<div class="section" id="questionSection">
+  <h2 style="color:#f4c96b;">Which two promises matter to you the most?</h2>
+  <div id="choices"></div>
+  <button onclick="showSelected()">Confirm</button>
+  <div id="selectedResult"></div>
+  <button onclick="showFinal()">Tap for more</button>
+</div>
+
+<!-- SECTION 4: FINAL NOTE -->
+<div class="section" id="finalSection">
+  <div class="final-card" id="finalText"></div>
+</div>
+
+<script>
+
+const promises = [
+"I promise to love you in the way I now , always and forever.......",
+"My heart will always remain like sixteen, seventeen year old boy for you.",
+"Every time we talk, we chat, I will always make that moment happy and smiling for you.",
+"I will never talk to you in a rude way or in disrespectful or in high voice.",
+"I will be honest with you, sharing everything, every little talk with you.",
+"I will never hurt you or never make you sad.",
+"I will never fight with you in any situation always. I will say sorry.",
+"I give my control to you. If you ask me to do something, I will do it sincerely. If you ask me to stop, I will stop without ego. Your comfort will always matter more than my pride.",
+"I will be the person who you can trust and will listen to you in every situation and always stand with you.",
+"Every day, every small moment, I will try to do little things — write lines, special and small gift for you so you can smile.",
+"When you wake up, I will wake up and when you sleep, I will sleep and motivate you in everything, in your studies and in every work.",
+"Whenever I do something wrong, you can absolutely see me and correct me and can explain me peacefully or you can angry on me also.",
+"Every day, every time, every moment, I will give my full efforts forever which will make you happy and make you smile and you will feel special and valuable."
+];
+
+let currentIndex = 0;
+let selected = [];
+
+/* TYPEWRITER FUNCTION */
+function typeWriter(element, text, callback){
+  element.innerHTML = "";
+  let i = 0;
+  function typing(){
+    if(i < text.length){
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, 20);
+    } else {
+      if(callback) callback();
+    }
+  }
+  typing();
+}
+
+/* START PROMISES */
+function startPromises(){
+  document.getElementById("intro").classList.remove("active");
+  document.getElementById("promiseSection").classList.add("active");
+  showPromise();
+}
+
+/* SHOW SINGLE PROMISE */
+function showPromise(){
+  typeWriter(
+    document.getElementById("promiseText"),
+    promises[currentIndex]
+  );
+
+  if(currentIndex === promises.length - 1){
+    document.getElementById("nextBtn").innerText = "small little surprise…";
+  } else {
+    document.getElementById("nextBtn").innerText = "Next";
+  }
+}
+
+/* NEXT PROMISE */
+function nextPromise(){
+  if(currentIndex < promises.length - 1){
+    currentIndex++;
+    showPromise();
+  } else {
+    document.getElementById("promiseSection").classList.remove("active");
+    document.getElementById("questionSection").classList.add("active");
+    generateChoices();
+  }
+}
+
+/* GENERATE CHOICES */
+function generateChoices(){
+  const container = document.getElementById("choices");
+  container.innerHTML = "";
+  promises.forEach((p,i)=>{
+    let btn = document.createElement("button");
+    btn.innerText = "Promise " + (i+1);
+    btn.onclick = function(){
+      if(selected.length < 2){
+        selected.push(p);
+        btn.style.background = "#f4c96b";
+      }
+    }
+    container.appendChild(btn);
+  });
+}
+
+/* SHOW SELECTED */
+function showSelected(){
+  const result = document.getElementById("selectedResult");
+  result.innerHTML = "";
+  selected.forEach(p=>{
+    let div = document.createElement("div");
+    div.style.marginTop="20px";
+    result.appendChild(div);
+    typeWriter(div,p);
+  });
+}
+
+/* SHOW FINAL NOTE */
+function showFinal(){
+  document.getElementById("questionSection").classList.remove("active");
+  document.getElementById("finalSection").classList.add("active");
+
+  const finalMessage =
+`11th Feb, Promise Day
+
+Dear pyaari sakhi,
+
+We all say “forever” so easily…
+But real promises are made in the quiet moments…
+On the tough days…
+On the days we don’t feel perfect but choose each other anyway.
+
+So here’s mine:
+
+I promise to stay…
+not just when it’s easy,
+but when life gets hard, confusing & unfair.
+
+To listen when you talk,
+to notice the little things you don’t say,
+and to grow with you slowly, gently, consistently.
+
+Because loving you isn’t a one-day promise.
+It’s an everyday choice.
+
+And I choose you —
+always and forever —
+my favorite person,
+
+to make you smile,
+to prioritize you,
+to make you happy,
+and to support you in everything.`;
+
+  typeWriter(document.getElementById("finalText"), finalMessage);
+}
+
+</script>
+
+</body>
+</html>
